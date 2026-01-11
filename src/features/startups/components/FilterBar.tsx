@@ -18,6 +18,7 @@ interface FilterBarProps {
   onSortOrderChange: (order: SortOrder) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  onClearFilters: ()=> void
   totalCount: number;
   filteredCount: number;
 }
@@ -32,7 +33,9 @@ const FilterBar = ({
   onSearchChange,
   totalCount,
   filteredCount,
+  onClearFilters,
 }: FilterBarProps) => {
+  const isFilterred = searchQuery.trim() !== "" || selectedCategory !== "all" 
   return (
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
       {/* Search Input */}
@@ -82,6 +85,15 @@ const FilterBar = ({
           <SelectItem value="asc">Oldest First</SelectItem>
         </SelectContent>
       </Select>
+
+      {isFilterred && (
+        <button
+          onClick={onClearFilters}
+          className="flex items-center gap-2 px-3 py-2 bg-background border border-border rounded-md hover:bg-accent hover:text-accent-foreground"
+        >
+          Clear Filters
+        </button>
+      )}  
 
     </div>
   );

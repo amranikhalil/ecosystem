@@ -94,6 +94,7 @@ const Index = () => {
             onSearchChange={handleSearchChange}
             totalCount={startups.length}
             filteredCount={filteredAndSortedStartups.length}
+            onClearFilters={handleClearFilters}
           />
           
           <StartupGrid
